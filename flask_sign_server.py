@@ -19,7 +19,7 @@ print('Detection device:', torch.cuda.get_device_name(0) if DEVICE == 0 else 'CP
 ARABIC = {
     'ain': 'ع', 'al': 'ال', 'aleff': 'ا', 'bb': 'ب', 'dal': 'د', 'dha': 'ظ', 'dhad': 'ض',
     'fa': 'ف', 'gaaf': 'ق', 'ghain': 'غ', 'ha': 'ه', 'haa': 'ح', 'jeem': 'ج', 'kaaf': 'ك',
-    'khaa': 'خ', 'la': 'لا', 'laam': 'ل', 'meem': 'م', 'nun': 'ن', 'ra': 'ر', 'saad': 'ص',
+    'khaa': 'خ', 'la': ' ', 'laam': 'ل', 'meem': 'م', 'nun': 'ن', 'ra': 'ر', 'saad': 'ص',
     'seen': 'س', 'sheen': 'ش', 'ta': 'ت', 'taa': 'ط', 'thaa': 'ث', 'thal': 'ذ', 'toot': 'ة',
     'waw': 'و', 'ya': 'ى', 'yaa': 'ي', 'zay': 'ز',
 }

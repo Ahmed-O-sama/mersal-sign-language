@@ -1,0 +1,10 @@
+ultralytics
+opencv-python
+numpy
+PyQt5
+Pillow
+arabic-reshaper
+python-bidi
+gTTS
+pygame
+deep-translator

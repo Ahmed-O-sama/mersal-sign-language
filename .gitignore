@@ -71,3 +71,4 @@ node_modules/
 .venv/
 __pycache__/
 firebase-service-account.json
+output.mp3
