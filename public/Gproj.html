@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>مرسال - لغة الإشارة</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/spinkit/2.0.1/spinkit.min.css">
+    <link rel="stylesheet" href="styles/Gproj.css">
+    <link rel="stylesheet" href="chatbot.css">
+    <style>
+        /* أنماط التطبيق الصوتي */
+        .voice-app-container {
+            padding: 20px;
+            background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+            min-height: 500px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            margin-bottom: 20px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* أنماط نماذج تسجيل الدخول والاشتراك */
+        .login-container, .signup-container {
+            max-width: 450px;
+            margin: 50px auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: right;
+        }
+
+        .login-form h1, .signup-form h1 {
+            color: #B22222;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .welcome {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            color: #B22222;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #ff9100;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(255, 145, 0, 0.2);
+        }
+
+        #signin-button, #signup-button, #signout-button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #B22222, #ff9100);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        #signin-button:hover, #signup-button:hover, #signout-button:hover {
+            background: linear-gradient(135deg, #ff9100, #B22222);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(178, 34, 34, 0.3);
+        }
+
+        .error {
+            color: #dc3545;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #B22222;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* أنماط صفحة الملف الشخصي */
+        .profile-container {
+            max-width: 500px;
+            margin: 50px auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: right;
+        }
+
+        .profile-form h1 {
+            color: #B22222;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .profile-info {
+            margin-bottom: 30px;
+        }
+
+        .profile-info .input-group {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .profile-info .input-group i {
+            top: 0;
+            color: #B22222;
+        }
+
+        .profile-info .input-group p {
+            padding-right: 30px;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .login-container, .signup-container, .profile-container {
+                max-width: 90%;
+                margin: 30px auto;
+                padding: 20px;
+            }
+
+            .input-group input {
+                padding: 10px 40px 10px 10px;
+                font-size: 14px;
+            }
+
+            #signin-button, #signup-button, #signout-button {
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
+
+        .app-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .app-tab {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            background: #f1f1f1;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .app-tab.active {
+            background: linear-gradient(135deg, #B22222, #ff9100);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(178, 34, 34, 0.3);
+        }
+
+        .input-options {
+            display: flex;
+            justify-content: center;
+            margin: 30px auto;
+            gap: 40px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            max-width: 350px;
+        }
+
+        .input-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 150px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .input-option:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, #B22222, #ff9100);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        .input-option:hover:after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .input-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .input-option i {
+            font-size: 45px;
+            margin-bottom: 15px;
+            color: #B22222;
+            transition: all 0.3s;
+        }
+
+        .input-option:hover i {
+            color: #ff9100;
+            transform: scale(1.1);
+        }
+
+        .input-option-label {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .keyboard-container {
+            margin: 20px auto;
+            text-align: center;
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 900px;
+            position: relative;
+            width: 90%;
+        }
+
+        .keyboard-row {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .key {
+            width: 60px;
+            height: 60px;
+            margin: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+            color: #444;
+        }
+
+        .key:hover {
+            background: linear-gradient(135deg, #ff9100, #B22222);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(178, 34, 34, 0.3);
+        }
+
+        .voice-input-container {
+            margin: 30px auto;
+            text-align: center;
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 500px;
+            position: relative;
+            width: 90%;
+        }
+
+        .voice-input-container p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .mic-button {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #B22222, #ff9100);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(178, 34, 34, 0.3);
+        }
+
+        .mic-button i {
+            font-size: 50px;
+            color: white;
+        }
+
+        .mic-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(178, 34, 34, 0.4);
+        }
+
+        .mic-button.recording {
+            animation: pulse 1.5s infinite;
+            background: linear-gradient(135deg, #ff0000, #ff5500);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        #voice-status {
+            font-size: 16px;
+            font-weight: bold;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .sign-display {
+            width: 100%;
+            height: 400px;
+            margin: 30px auto;
+            border: none;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            max-width: 1200px;
+        }
+
+        .sign-display:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .sign-display img {
+            height: 90%;
+            max-height: 380px;
+            object-fit: contain;
+            transition: all 0.5s ease-in-out;
+            animation: pulse-subtle 2s infinite alternate;
+        }
+
+        @keyframes pulse-subtle {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        .input-containers-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px auto;
+            max-width: 1000px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .input-containers-wrapper:before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .detected-text {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #B22222;
+            margin: 30px auto;
+            min-height: 70px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border-right: 5px solid #B22222;
+            text-align: center;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            margin: 30px auto;
+            gap: 20px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .action-button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .reset-button {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+        }
+
+        .delete-button {
+            background: linear-gradient(135deg, #6c757d, #5a6268);
+            color: white;
+        }
+
+        .action-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .reset-button:hover {
+            background: linear-gradient(135deg, #0056b3, #003d80);
+        }
+
+        .delete-button:hover {
+            background: linear-gradient(135deg, #5a6268, #444a4e);
+        }
+
+        /* أنماط حقل إدخال النص */
+        .text-input-container {
+            display: flex;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .text-input {
+            flex: 1;
+            padding: 12px 15px;
+            font-size: 18px;
+            border: 2px solid #ddd;
+            border-radius: 10px 0 0 10px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .text-input:focus {
+            border-color: #B22222;
+            box-shadow: 0 0 0 2px rgba(178, 34, 34, 0.2);
+        }
+
+        .text-submit {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #B22222, #ff9100);
+            color: white;
+            border: none;
+            border-radius: 0 10px 10px 0;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .text-submit:hover {
+            background: linear-gradient(135deg, #ff9100, #B22222);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(178, 34, 34, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+<img src="./images/logo.jpg" alt="شعار مرسال" class="rounded-circle border border-secondary" id="home-link" onclick="showHome()" style="width: 50px; height: 50px;">
+            </a>
+            <h1 class="nlogo">مرسال</h1>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="تبديل القائمة">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item mx-2">
+                        <a class="nav-link active" href="#" id="home-link" onclick="showHome()">الرئيسية</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link" href="#" id="app-link" onclick="showApp()">التطبيق</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link" href="#" id="voice-app-link" onclick="showVoiceApp()">التطبيق الصوتي</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link" href="https://www.youtube.com/playlist?list=PLaQzmDaYayMCuW3Y0LhKnYON8u5_QQYsW" target="_blank">التعلّم</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link" href="login-simple.html" id="login-link">تسجيل الدخول</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link" href="signup-simple.html" id="signup-link">
+                            <i class="fas fa-user-plus me-1"></i>اشترك معنا
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2" id="user-profile-link" style="display: none;">
+                        <a class="nav-link" href="profile.html">
+                            <i class="fas fa-user-circle me-1"></i><span id="user-name"></span>
+                        </a>
+                    </li>
+                    <!-- زر الملف الشخصي في القائمة -->
+                    <li class="nav-item mx-2" id="menu-profile-button" style="display: none;">
+                        <a class="nav-link btn btn-warning text-dark" href="profile.html">
+                            <i class="fas fa-user-circle me-1"></i>الملف الشخصي
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid content">
+        <div id="home-content">
+            <div class="container1 d-flex align-items-center min-vh-100">
+                <div class="row w-100 d-flex justify-content-evenly align-items-center flex-wrap">
+                    <div class="col-md-5 d-flex justify-content-center mb-4 mb-md-0">
+                        <div class="frame">
+                            <img src="./images/photo1.png" alt="Sign Language">
+                        </div>
+                    </div>
+                    <div class="col-md-5 text-box">
+                        <h1><span>لغة</span> الإشارة <br> في متناول يدك!</h1>
+                        <p>اكتشف الطريقة الجديدة للتواصل مع مجتمع الصم والبكم بسهولة! يساعدك تطبيقنا على ترجمة لغة الإشارة إلى نصوص وكلمات في ��لوقت الفعلي.</p>
+                        <a href="#" class="btn btn-custom" onclick="showApp()">جرب الآن</a>
+                    </div>
+                </div>
+            </div>
+            <div class="container2 mt-5">
+                <div class="row g-4 justify-content-evenly">
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <div class="service-card">
+                            <div class="icon">
+                                <i class="fa-solid fa-display"></i>
+                            </div>
+                            <h2 class="service-title">تعلم لغة الإشارة</h2>
+                            <p class="service-text">اجعل لغة الإشارة جزءًا من مهاراتك! تعلم الأساسيات والتقنيات خطوة بخطوة.</p>
+                            <button class="btn btn-try" onclick="window.open('https://www.youtube.com/playlist?list=PLaQzmDaYayMCuW3Y0LhKnYON8u5_QQYsW', '_blank');">
+                                جرب الآن
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <div class="service-card middle-card">
+                            <div class="icon">
+                                <i class="fa-solid fa-file-alt"></i>
+                            </div>
+                            <h2 class="service-title">تحويل الفيديو إلى نص</h2>
+                            <p class="service-text">اجعل الفيديوهات مقروءة! حوّل أي فيديو إلى نص مكتوب بدقة عالية.</p>
+                            <button class="btn btn-try" id="video-to-text-btn" onclick="showApp()">جرب الآن</button>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                        <div class="service-card">
+                            <div class="icon">
+                                <i class="fa-solid fa-hands"></i>
+                            </div>
+                            <h2 class="service-title">ترجمة لغة الإشارة</h2>
+                            <p class="service-text">كل إشارة لها معنى.. حوّل إشارات لغة الإشارة إلى نصوص واضحة بسهولة.</p>
+                            <button class="btn btn-try" id="sign-translation-btn" onclick="showVoiceApp()">جرب الآن</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid container3 d-flex flex-wrap">
+                <div class="col-md-6 p-4">
+                    <div class="timeline position-relative">
+                        <h2 class="text-center p-5 fw-bold fs-1">خدمـــاتـنا</h2>
+                        <div class="timeline-item">
+                            <div class="timeline-icon">1</div>
+                            <div class="p-3 bg-white shadow-sm rounded">الترجمة الفورية من لغة الإشارة إلى العربية</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon">2</div>
+                            <div class="p-3 bg-white shadow-sm rounded">ترجمة الفيديوهات المباشرة</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon">3</div>
+                            <div class="p-3 bg-white shadow-sm rounded">مكتبة فيديوهات تعليمية</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon">4</div>
+                            <div class="p-3 bg-white shadow-sm rounded">سهولة الوصول وال����فاعل</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="left-section"></div>
+                <img class="col-md-6 p-4" src="./images/original 1.1.png" alt="Image">
+            </div>
+            <div class="container5">
+                <div class="circle-container">
+                    <div class="circle">5.3K</div>
+                    <div class="label">Visitors</div>
+                </div>
+                <div class="circle-container">
+                    <div class="circle">2K</div>
+                    <div class="label">Signs</div>
+                </div>
+                <div class="circle-container">
+                    <div class="circle">+6K</div>
+                    <div class="label">Accounts</div>
+                </div>
+            </div>
+            <div class="container4">
+                <h1 id="animated-text"></h1>
+                <div class="container-fluid mt-5">
+                    <div class="row justify-content-evenly">
+                        <div class="col-lg-5 col-md-6 col-12" style="margin-bottom: 80px;">
+                            <a href="ADV.html" class="text-decoration-none">
+                                <div class="card3">
+                                    <div class="overlay">
+                                        <p>كيفيه التحدث مع شخص أصم</p>
+                                    </div>
+                                    <img src="./images/ph3.png" alt="صورة 1">
+                                    <div class="card3-body">
+                                        <h5 class="card3-title fs-4 p-4">نصائح مهمة للتواصل مع الأشخاص الصم بلغة الإشارة ..</h5>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-lg-5 col-md-6 col-12 mb-4">
+                            <a href="ten-sign.html" class="text-decoration-none">
+                                <div class="card3">
+                                    <div class="overlay">
+                                        <p>إشارات أساسية تحتاجها يوميًا</p>
+                                    </div>
+                                    <img src="./images/ph4.png" alt="صورة 1">
+                                    <div class="card3-body">
+                                        <h5 class="card3-title fs-4 p-4">أهم 10 إشارات يجب أن تتعلمها للتواصل مع الصم.</h5>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="footer">
+                <div class="footer-container">
+                    <div class="footer-section logo-section">
+                        <img src="./images/logo.jpg" alt="مرسال">
+                        <h2>مرسال</h2>
+                        <p>📍 Cairo, Egypt</p>
+                        <p>📞 +201033087059</p>
+                    </div>
+                    <div class="footer-section social-search">
+                        <h3>روابط مواقعنا على شبكات التواصل الاجتماعي</h3>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-google-plus"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <p class="copyright">© جميع حقوق النشر محفوظة - مرسال 2025</p>
+            </footer>
+        </div>
+
+        <div id="app-content" style="display: none;">
+            <div class="video-container bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden mb-8">
+                <video id="video" class="w-full h-96 object-cover" autoplay></video>
+                <canvas id="canvas" style="display: none;"></canvas>
+                <img id="output-image" style="display: none;" alt="Detected Image">
+            </div>
+            <div class="sentence-container bg-gray-50 dark:bg-gray-700 p-4 rounded-lg mb-8 shadow-sm">
+                <p id="sentence" class="text-2xl font-bold text-gray-800 dark:text-gray-200">الجملة المكتشفة: </p>
+            </div>
+            <div class="buttons-container grid grid-cols-2 md:grid-cols-4 gap-4">
+                <button id="start-button" onclick="startDetection()" class="bg-gradient-to-r from-green-700 to-green-800 text-white py-3 px-6 rounded-lg hover:from-green-800 hover:to-green-900 transition duration-300 shadow-lg">بدء الكشف</button>
+                <button id="stop-button" onclick="stopDetection()" class="bg-gradient-to-r from-gray-700 to-gray-800 text-white py-3 px-6 rounded-lg hover:from-gray-800 hover:to-gray-900 transition duration-300 shadow-lg" disabled>إيقاف الكشف</button>
+                <button id="reset-button" onclick="resetDetection()" class="bg-gradient-to-r from-blue-700 to-blue-800 text-white py-3 px-6 rounded-lg hover:from-blue-800 hover:to-blue-900 transition duration-300 shadow-lg">إعادة تعيين</button>
+                <button id="read-button" onclick="readSentence()" class="bg-gradient-to-r from-purple-700 to-purple-800 text-white py-3 px-6 rounded-lg hover:from-purple-800 hover:to-purple-900 transition duration-300 shadow-lg">قراءة الجملة</button>
+                <button id="translate-button" onclick="translateSentence()" class="bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3 px-6 rounded-lg hover:from-blue-700 hover:to-blue-800 transition duration-300 shadow-lg">ترجمة الجملة</button>
+                <button id="language-button" onclick="toggleLanguage()" class="bg-gradient-to-r from-indigo-700 to-indigo-800 text-white py-3 px-6 rounded-lg hover:from-indigo-800 hover:to-indigo-900 transition duration-300 shadow-lg">تبديل إلى الإنجليزية</button>
+                <button id="delete-button" onclick="deleteLastLetter()" class="bg-gradient-to-r from-gray-600 to-gray-700 text-white py-3 px-6 rounded-lg hover:from-gray-700 hover:to-gray-800 transition duration-300 shadow-lg">مسح الحرف الأخير</button>
+                <button id="exit-button" onclick="exitDetection()" class="bg-gradient-to-r from-red-700 to-red-800 text-white py-3 px-6 rounded-lg hover:from-red-800 hover:to-red-900 transition duration-300 shadow-lg">إغلاق</button>
+            </div>
+            <div id="loading" class="hidden mt-4 text-center">
+                <div class="sk-chase mx-auto">
+                    <div class="sk-chase-dot"></div>
+                    <div class="sk-chase-dot"></div>
+                    <div class="sk-chase-dot"></div>
+                    <div class="sk-chase-dot"></div>
+                    <div class="sk-chase-dot"></div>
+                    <div class="sk-chase-dot"></div>
+                </div>
+                <p class="text-gray-700 dark:text-gray-300 mt-2">جارٍ الكشف...</p>
+            </div>
+        </div>
+
+        <div id="voice-app-content" class="voice-app-container" style="display: none;">
+            <h2 class="text-center mb-4" style="color: #B22222; font-weight: bold; font-size: 30px;">التطبي�� الصوتي - لغة الإشارة</h2>
+
+            <!-- شاشة عرض الإشارات (مثبتة في الأعلى) -->
+            <div class="sign-display-wrapper" style="width: 100%; display: flex; justify-content: center;">
+                <div class="sign-display" id="sign-display">
+                    <img src="./sign_giffs/أ.gif" alt="Sign" id="sign-gif">
+                </div>
+            </div>
+
+            <!-- النص المكتشف -->
+            <div class="detected-text" id="voice-detected-text">
+                النص المكتشف:
+            </div>
+
+            <!-- أزرار التحكم -->
+            <div class="action-buttons">
+                <button class="action-button reset-button" onclick="resetVoiceText()">إعادة تعيين</button>
+                <button class="action-button delete-button" onclick="deleteLastVoiceLetter()">مسح الحرف الأخير</button>
+            </div>
+
+            <!-- أيقونات الإدخال -->
+            <div class="input-options">
+                <div class="input-option" onclick="showKeyboard()">
+                    <i class="fas fa-keyboard"></i>
+                    <span class="input-option-label">الإدخال</span>
+                </div>
+                <div class="input-option" onclick="showVoiceInput()">
+                    <i class="fas fa-microphone"></i>
+                    <span class="input-option-label">الإدخال الصوتي</span>
+                </div>
+            </div>
+
+            <!-- حاويات الإدخال -->
+            <div class="input-containers-wrapper" style="margin-top: 20px;">
+                <!-- الإدخال الصوتي -->
+                <div class="voice-input-container" id="voice-input-container">
+                    <p>اضغط على الميكروفون وابدأ التحدث</p>
+                    <div class="mic-button" id="mic-button" onclick="toggleVoiceRecognition()">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <p id="voice-status">جاهز للاستماع</p>
+                </div>
+
+                <!-- لوحة المفاتيح -->
+                <div class="keyboard-container" id="keyboard-container">
+                    <!-- إضافة حقل إدخال النص -->
+                    <div class="text-input-container">
+                        <input type="text" id="text-input" placeholder="اكتب النص هنا..." class="text-input" dir="rtl">
+                        <button id="text-submit" class="text-submit" onclick="submitText()">إدخال</button>
+                    </div>
+
+                <div class="keyboard-row">
+                    <div class="key" onclick="addLetter('أ')">أ</div>
+                    <div class="key" onclick="addLetter('ب')">ب</div>
+                    <div class="key" onclick="addLetter('ت')">ت</div>
+                    <div class="key" onclick="addLetter('ث')">ث</div>
+                    <div class="key" onclick="addLetter('ج')">ج</div>
+                    <div class="key" onclick="addLetter('ح')">ح</div>
+                    <div class="key" onclick="addLetter('خ')">خ</div>
+                </div>
+                <div class="keyboard-row">
+                    <div class="key" onclick="addLetter('د')">د</div>
+                    <div class="key" onclick="addLetter('ذ')">ذ</div>
+                    <div class="key" onclick="addLetter('ر')">ر</div>
+                    <div class="key" onclick="addLetter('ز')">ز</div>
+                    <div class="key" onclick="addLetter('س')">س</div>
+                    <div class="key" onclick="addLetter('ش')">ش</div>
+                    <div class="key" onclick="addLetter('ص')">ص</div>
+                </div>
+                <div class="keyboard-row">
+                    <div class="key" onclick="addLetter('ض')">ض</div>
+                    <div class="key" onclick="addLetter('ط')">ط</div>
+                    <div class="key" onclick="addLetter('ظ')">ظ</div>
+                    <div class="key" onclick="addLetter('ع')">ع</div>
+                    <div class="key" onclick="addLetter('غ')">غ</div>
+                    <div class="key" onclick="addLetter('ف')">ف</div>
+                    <div class="key" onclick="addLetter('ق')">ق</div>
+                </div>
+                <div class="keyboard-row">
+                    <div class="key" onclick="addLetter('ك')">ك</div>
+                    <div class="key" onclick="addLetter('ل')">ل</div>
+                    <div class="key" onclick="addLetter('م')">م</div>
+                    <div class="key" onclick="addLetter('ن')">ن</div>
+                    <div class="key" onclick="addLetter('ه')">ه</div>
+                    <div class="key" onclick="addLetter('و')">و</div>
+                    <div class="key" onclick="addLetter('ي')">ي</div>
+                </div>
+                <div class="keyboard-row">
+                    <div class="key" style="width: 150px;" onclick="addLetter(' ')">مسافة</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="login-content" style="display: none;">
+            <div class="login-container">
+                <div class="login-form">
+                    <h1>مرحبًا بعودتك!</h1>
+                    <p class="welcome">سجل الدخول لتواصل مع مجتمع مرسال</p>
+                    <div id="signin-form">
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="signin-email" placeholder="البريد الإلكتروني" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="signin-password" placeholder="كلمة المرور" required>
+                        </div>
+                        <button type="button" id="signin-button">تسجيل الدخول</button>
+                        <p id="signin-error" class="error"></p>
+                        <p class="login-link">ليس لديك حساب؟ <a href="#" onclick="showSignup(); return false;">اشترك معنا</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="signup-content" style="display: none;">
+            <div class="signup-container">
+                <div class="signup-form">
+                    <h1>انضم إلى مرسال!</h1>
+                    <p class="welcome">ابدأ رحلتك في تعلم لغة الإشارة اليوم</p>
+                    <div id="signup-form">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="signup-name" placeholder="الاسم" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="signup-email" placeholder="البريد الإلكتروني" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="signup-password" placeholder="كلمة المرور" required minlength="6">
+                        </div>
+                        <button type="button" id="signup-button">إنشاء حساب</button>
+                        <p id="signup-error" class="error"></p>
+                        <p class="login-link">لديك حساب بالفعل؟ <a href="#" onclick="showLogin(); return false;">تسجيل الدخول</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="profile-content" style="display: none;">
+            <div class="profile-container">
+                <div class="profile-form">
+                    <h1>الملف الشخصي</h1>
+                    <p class="welcome">مرحبًا بك في ملفك الشخصي في مرسال</p>
+                    <div class="profile-info">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <p><strong>الاسم:</strong> <span id="profile-name">جاري التحميل...</span></p>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <p><strong>البريد الإلكتروني:</strong> <span id="profile-email">جاري التحميل...</span></p>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-calendar-alt"></i>
+                            <p><strong>تاريخ الإنشاء:</strong> <span id="profile-created">جاري التحميل...</span></p>
+                        </div>
+                    </div>
+                    <div class="profile-actions" style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button type="button" id="signout-button" class="btn btn-danger">تسجيل الخروج</button>
+                        <button type="button" class="btn btn-primary" onclick="showHome()">العودة للرئيسية</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="camera-section" class="section" style="display: none;">
+            <video id="camera" autoplay playsinline></video><br>
+            <button onclick="stopCameraOnly()">إيقاف الكاميرا</button>
+            <button onclick="showHome()">العودة للرئيسية</button>
+        </div>
+
+        <div id="chatbot-container" class="chatbot-container">
+            <div id="chatbot-header">
+                مرسال بوت
+                <button id="chatbot-clear" title="مسح المحادثة"><i class="fas fa-trash-alt"></i></button>
+            </div>
+            <div id="chatbot-messages"></div>
+            <div id="chatbot-input-container">
+                <input type="text" id="chatbot-input" placeholder="اكتب سؤالك هنا...">
+                <button id="chatbot-send">إرسال</button>
+            </div>
+        </div>
+        <button id="chatbot-toggle"><i class="fas fa-comment"></i></button>
+
+        <!-- زر الملف الشخصي المباشر (يظهر فقط عند تسجيل الدخول) -->
+        <a href="profile.html" id="direct-profile-button" style="display: none; position: fixed; bottom: 120px; right: 20px; z-index: 1000; width: 50px; height: 50px; border-radius: 50%; background-color: #ff9100; color: white; border: none; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.2); text-decoration: none; text-align: center; line-height: 50px;">
+            <i class="fas fa-user-circle"></i>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- تحميل ملفات JavaScript -->
+    <script type="module">
+        // استيراد ملف التكوين
+        import { supabase } from './scripts/supabase-config.js';
+
+        // جعل Supabase متاحًا عالميًا
+        window.supabaseClient = supabase;
+
+        // التحقق من تحميل Supabase
+        console.log('Supabase loaded in module:', !!window.supabaseClient);
+
+        // تحميل بقية الملفات بعد تحميل Supabase
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Supabase check in DOMContentLoaded:', !!window.supabaseClient);
+
+            // التحقق من وجود جلسة
+            if (window.supabaseClient) {
+                window.supabaseClient.auth.getSession().then(({ data }) => {
+                    console.log('Session check in module:', !!data.session);
+                    if (data.session) {
+                        console.log('User is logged in:', data.session.user.email);
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="scripts/check-auth.js"></script>
+    <script type="module" src="scripts/auth-handlers-supabase.js"></script>
+    <script src="Gproj_simple.js"></script>
+    <script src="scripts/detection_app.js"></script>
+    <script src="scripts/voice_app.js"></script>
+    <script src="chatbot.js"></script>
+
+    <script>
+        // وظيفة عرض الملف الشخصي مباشرة
+        function showProfileDirectly() {
+            console.log('showProfileDirectly called');
+
+            // تغيير URL
+            window.location.hash = 'profile';
+
+            // عرض صفحة الملف الشخصي
+            showProfile();
+
+            // تحديث بيانات الملف الشخصي
+            if (typeof window.updateProfileInfo === 'function') {
+                window.updateProfileInfo();
+            }
+        }
+
+        // وظيفة تحديث واجهة المستخدم مباشرة
+        function updateNavDirectly() {
+            console.log('updateNavDirectly called');
+
+            // التحقق من وجود العناصر المطلوبة
+            const loginLink = document.getElementById('login-link');
+            const signupLink = document.getElementById('signup-link');
+            const userProfileLink = document.getElementById('user-profile-link');
+            const userNameSpan = document.getElementById('user-name');
+
+            console.log('Elements check:', {
+                loginLink: !!loginLink,
+                signupLink: !!signupLink,
+                userProfileLink: !!userProfileLink,
+                userNameSpan: !!userNameSpan
+            });
+
+            // التأكد من تحميل Supabase
+            if (typeof window.supabaseClient !== 'undefined') {
+                console.log('Supabase client is defined');
+
+                // التحقق من وجود جلسة
+                window.supabaseClient.auth.getSession().then(({ data }) => {
+                    console.log('Session check:', !!data.session);
+                    if (data.session) {
+                        console.log('User is logged in:', data.session.user.email);
+
+                        // تحديث واجهة المستخدم يدويًا
+                        if (loginLink) {
+                            loginLink.style.display = 'none';
+                            console.log('Hide login link');
+                        }
+
+                        if (signupLink) {
+                            signupLink.style.display = 'none';
+                            console.log('Hide signup link');
+                        }
+
+                        if (userProfileLink) {
+                            userProfileLink.style.display = 'block';
+                            console.log('Show profile link');
+                        }
+
+                        // إظهار زر الملف الشخصي المباشر
+                        const directProfileButton = document.getElementById('direct-profile-button');
+                        if (directProfileButton) {
+                            directProfileButton.style.display = 'block';
+                            console.log('Show direct profile button');
+                        }
+
+                        // إظهار زر الملف الشخصي في القائمة
+                        const menuProfileButton = document.getElementById('menu-profile-button');
+                        if (menuProfileButton) {
+                            menuProfileButton.style.display = 'block';
+                            console.log('Show menu profile button');
+                        }
+
+                        // تحديث اسم المستخدم
+                        if (userNameSpan) {
+                            const displayName = data.session.user.user_metadata?.displayName || 'المستخدم';
+                            userNameSpan.textContent = displayName;
+                            console.log('Set user name to', displayName);
+
+                            // محاولة الحصول على بيانات إضافية من جدول المستخدمين
+                            window.supabaseClient
+                                .from('users')
+                                .select('display_name')
+                                .eq('id', data.session.user.id)
+                                .single()
+                                .then(({ data: userData, error }) => {
+                                    console.log('User data fetch:', { userData, error });
+                                    if (!error && userData && userData.display_name) {
+                                        userNameSpan.textContent = userData.display_name;
+                                        console.log('Updated user name to', userData.display_name);
+                                    }
+                                });
+                        }
+                    } else {
+                        console.log('User is not logged in');
+
+                        // المستخدم غير مسجل الدخول
+                        if (loginLink) {
+                            loginLink.style.display = 'block';
+                            console.log('Show login link');
+                        }
+
+                        if (signupLink) {
+                            signupLink.style.display = 'block';
+                            console.log('Show signup link');
+                        }
+
+                        if (userProfileLink) {
+                            userProfileLink.style.display = 'none';
+                            console.log('Hide profile link');
+                        }
+                    }
+                }).catch(error => {
+                    console.error('Error getting session:', error);
+                });
+            } else {
+                console.warn('Supabase client is not defined');
+            }
+        }
+
+        // وظيفة تحديث واجهة المستخدم باستخدام localStorage
+        function updateNavFromLocalStorage() {
+            console.log('updateNavFromLocalStorage called');
+
+            const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+            const userName = localStorage.getItem('userName');
+
+            console.log('LocalStorage check:', { isLoggedIn, userName });
+
+            if (isLoggedIn && userName) {
+                // التحقق من وجود العناصر المطلوبة
+                const loginLink = document.getElementById('login-link');
+                const signupLink = document.getElementById('signup-link');
+                const userProfileLink = document.getElementById('user-profile-link');
+                const userNameSpan = document.getElementById('user-name');
+
+                // تحديث واجهة المستخدم يدويًا
+                if (loginLink) {
+                    loginLink.style.display = 'none';
+                    console.log('Hide login link (localStorage)');
+                }
+
+                if (signupLink) {
+                    signupLink.style.display = 'none';
+                    console.log('Hide signup link (localStorage)');
+                }
+
+                if (userProfileLink) {
+                    userProfileLink.style.display = 'block';
+                    console.log('Show profile link (localStorage)');
+                }
+
+                // إظهار زر الملف الشخصي المباشر
+                const directProfileButton = document.getElementById('direct-profile-button');
+                if (directProfileButton) {
+                    directProfileButton.style.display = 'block';
+                    console.log('Show direct profile button (localStorage)');
+                }
+
+                // إظهار زر الملف الشخصي في القائمة
+                const menuProfileButton = document.getElementById('menu-profile-button');
+                if (menuProfileButton) {
+                    menuProfileButton.style.display = 'block';
+                    console.log('Show menu profile button (localStorage)');
+                }
+
+                // تحديث اسم المستخدم
+                if (userNameSpan) {
+                    userNameSpan.textContent = userName;
+                    console.log('Set user name to', userName, '(localStorage)');
+                }
+            }
+        }
+
+        // استدعاء وظيفة تحديث واجهة المستخدم عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM Content Loaded');
+
+            // التحقق من وجود معلمات URL تشير إلى تسجيل الدخول أو إنشاء حساب جديد
+            const urlParams = new URLSearchParams(window.location.search);
+            const loginSuccess = urlParams.get('login') === 'success';
+            const signupSuccess = urlParams.get('signup') === 'success';
+
+            console.log('URL params check:', { loginSuccess, signupSuccess });
+
+            // محاولة تحديث واجهة المستخدم من localStorage
+            updateNavFromLocalStorage();
+
+            // محاولة تحديث واجهة المستخدم مباشرة
+            updateNavDirectly();
+
+            // محاولة تحديث واجهة المستخدم بعد فترة قصيرة
+            setTimeout(function() {
+                updateNavFromLocalStorage();
+                updateNavDirectly();
+            }, 1000);
+
+            // محاولة تحديث واجهة المستخدم بعد فترة أطول
+            setTimeout(function() {
+                updateNavFromLocalStorage();
+                updateNavDirectly();
+            }, 3000);
+
+            // مراقبة تغييرات المصادقة
+            if (typeof window.supabaseClient !== 'undefined') {
+                window.supabaseClient.auth.onAuthStateChange((event, session) => {
+                    console.log('Auth state changed:', event, !!session);
+                    updateNavDirectly();
+
+                    if (event === 'SIGNED_IN' && session) {
+                        // تحديث localStorage عند تسجيل الدخول
+                        localStorage.setItem('userLoggedIn', 'true');
+                        localStorage.setItem('userName', session.user.user_metadata?.displayName || 'المستخدم');
+                        localStorage.setItem('userEmail', session.user.email);
+                        updateNavFromLocalStorage();
+                    } else if (event === 'SIGNED_OUT') {
+                        // مسح localStorage عند تسجيل الخروج
+                        localStorage.removeItem('userLoggedIn');
+                        localStorage.removeItem('userName');
+                        localStorage.removeItem('userEmail');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>صفحة اختبار بسيطة</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            direction: rtl;
+        }
+        #content {
+            margin: 50px auto;
+            max-width: 600px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div id="content">
+        <h1>صفحة اختبار بسيطة</h1>
+        <p>هذه صفحة تجريبية بسيطة للتأكد من أن الخادم يعمل بشكل صحيح.</p>
+        
+        <div>
+            <button onclick="showMessage()">اضغط هنا</button>
+            <button onclick="checkServer()">اختبار الاتصال بالخادم</button>
+        </div>
+        
+        <div>
+            <a href="Gproj.html">الانتقال إلى الصفحة الرئيسية</a>
+        </div>
+        
+        <div id="result" style="margin-top: 20px;"></div>
+    </div>
+    
+    <script>
+        function showMessage() {
+            document.getElementById('result').innerHTML = 'تم النقر على الزر! JavaScript يعمل بشكل صحيح.';
+        }
+        
+        function checkServer() {
+            document.getElementById('result').innerHTML = 'جاري الاتصال بالخادم...';
+            
+            fetch('http://localhost:5000/health')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('فشل الاتصال بالخادم');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    document.getElementById('result').innerHTML = 
+                        'تم الاتصال بالخادم بنجاح! حالة الخادم: ' + data.status + 
+                        '<br>النماذج العربية: ' + (data.models.arabic ? 'متوفرة' : 'غير متوفرة') +
+                        '<br>نماذج ASL: ' + (data.models.asl ? 'متوفرة' : 'غير متوفرة') +
+                        '<br>مسار النموذج العربي: ' + (data.model_paths ? data.model_paths.arabic : 'غير متوفر') +
+                        '<br>مسار نموذج ASL: ' + (data.model_paths ? data.model_paths.asl : 'غير متوفر');
+                })
+                .catch(error => {
+                    document.getElementById('result').innerHTML = 'خطأ: ' + error.message;
+                });
+        }
+    </script>
+</body>
+</html>
